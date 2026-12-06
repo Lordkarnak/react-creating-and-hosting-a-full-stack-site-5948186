@@ -3,7 +3,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import "./App.css";
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
-import ArticlesList from "./pages/ArticlesList";
+import ArticlesListPage from "./pages/ArticlesListPage";
 import ArticlePage from "./pages/ArticlePage";
 import NavBar from "./NavBar";
 import Layout from "./Layout";
@@ -23,7 +23,7 @@ const routes = [
       },
       {
         path: "/articles",
-        element: <ArticlesList />,
+        element: <ArticlesListPage />,
       },
       {
         path: "/articles/:name",
