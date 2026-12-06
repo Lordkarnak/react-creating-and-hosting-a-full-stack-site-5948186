@@ -1,25 +1,26 @@
 import express from "express";
 
 const articleInfo = [
-  { articleName: "learn-node", upvotes: 0 },
-  { articleName: "learn-react", upvotes: 0 },
-  { articleName: "mongodb", upvotes: 0 },
+  { name: "learn-node", upvotes: 0 },
+  { name: "learn-react", upvotes: 0 },
+  { name: "mongodb", upvotes: 0 },
 ];
 
 const app = express();
 
 app.use(express.json());
 
-app.get("/hello", function (request, response) {
-  response.send("Hello from a GET endpoint!");
-});
+app.post("/api/articles/:name/upvote", (request, response) => {
+  const article = articleInfo.find((a) => a.name === request.params.name);
+  article.upvotes += 1;
 
-app.get("/hello/:name", function (request, response) {
-  response.send("Hello " + request.params.name);
-});
-
-app.post("/hello", function (request, response) {
-  response.send("Hello " + request.body.name + " from a POST endpoint!");
+  response.send(
+    "Success! The article " +
+      request.params.name +
+      " has " +
+      article.upvotes +
+      " upvotes!",
+  );
 });
 
 app.listen(8000, function () {
